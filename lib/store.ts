@@ -1,7 +1,7 @@
 "use client"
 
 import { create } from "zustand"
-import { persist, createJSONStorage } from "zustand/middleware"
+import { persist } from "zustand/middleware"
 
 export type Page = "dashboard" | "analytics" | "markets" | "forecasts" | "notifications" | "team" | "settings"
 
@@ -280,16 +280,6 @@ export const useDashboardStore = create<DashboardStore>()(
     }),
     {
       name: "dashboard-storage",
-      storage: createJSONStorage(() => {
-        if (typeof window === "undefined") {
-          return {
-            getItem: () => null,
-            setItem: () => {},
-            removeItem: () => {},
-          }
-        }
-        return localStorage
-      }),
       partialize: (state) => ({
         isAuthenticated: state.isAuthenticated,
         userPhone: state.userPhone,
